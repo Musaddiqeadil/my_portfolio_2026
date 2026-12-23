@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Musaddiqe Adil — Mobile App Developer</title>
+  <meta name="description" content="Mobile app developer building fast, beautiful apps for iOS and Android." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar: logo + links -->
+  <header class="statusbar" id="statusbar">
+    <a href="#top" class="logo">M</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="nav" id="nav">
+      <a href="#apps">Builds</a>
+      <a href="#stack">Technologies</a>
+      <a href="#changelog">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <p class="eyebrow"><span class="dot"></span> Available for new projects</p>
+
+      <h1>
+        <span class="hi">Hi, I'm</span> Musaddiqe Adil.<br />
+        I build apps for
+        <span class="flip" id="flip"><span class="flip-word">iOS.</span></span>
+      </h1>
+
+      <p class="lead">
+        Mobile app developer from Bangalore, crafting smooth, fast and delightful
+        experiences, from the first sketch to the App Store.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#apps" class="btn">See my work <span class="btn-arrow">→</span></a>
+        <a href="#contact" class="link">Say hello</a>
+      </div>
+    </section>
+
+    <!-- BUILDS (project cards) -->
+    <section class="section" id="apps">
+      <div class="section-head">
+        <p class="kicker"><span>01</span> Builds</p>
+        <h2>Apps I've built</h2>
+        <p class="muted">Live on the Play Store, used by real people.</p>
+      </div>
+
+      <div class="builds" id="builds">
+        <!-- Generated from the PROJECTS list in main.js -->
+      </div>
+    </section>
+
+    <!-- TECHNOLOGIES (grouped logos) -->
+    <section class="section" id="stack">
+      <div class="section-head">
+        <p class="kicker"><span>02</span> Technologies</p>
+        <h2>Tools I use every day</h2>
+        <p class="muted">From the first screen to the server behind it.</p>
+      </div>
+
+      <div class="tech-groups" id="techGroups">
+        <!-- Generated from the TECH list in main.js -->
+      </div>
+    </section>
+
+    <!-- EXPERIENCE (changelog) -->
+    <section class="section" id="changelog">
+      <div class="section-head">
+        <p class="kicker"><span>03</span> Journey</p>
+        <h2>My journey, versioned</h2>
+      </div>
+
+      <ol class="changelog">
+        <li>
+          <span class="version">v1.0</span>
+          <div>
+            <h3>B.E. in Computer Science</h3>
+            <p class="date">2024 — Present · Final year</p>
+            <p>Studying computer science fundamentals, from data structures and algorithms to software engineering, while building and shipping real-world mobile apps.</p>
+          </div>
+        </li>
+        <li>
+          <span class="version">v2.0</span>
+          <div>
+            <h3>Flutter Developer &amp; Graphic Designer · CGTHome's</h3>
+            <p class="date">Jan 2026 — Dec 2026 · Delhi (Remote)</p>
+            <p>Developed and maintained mobile app interfaces using Flutter and Dart, integrated REST APIs and backend services for smooth data management, and designed marketing assets, banners and social media creatives using Canva.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- CONTACT (slide to unlock) -->
+    <section class="section contact" id="contact">
+      <div class="section-head">
+        <p class="kicker"><span>04</span> Contact</p>
+        <h2>Got an app idea?</h2>
+        <p class="muted">Slide to send me a message.</p>
+      </div>
+
+      <div class="slider" id="slider">
+        <span class="slider-text">slide to say hi →</span>
+        <div class="slider-knob" id="sliderKnob">👋</div>
+      </div>
+
+      <div class="contact-cards">
+        <a class="contact-card" href="mailto:musaddiqeadil@gmail.com">
+          <span class="contact-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+          </span>
+          <span class="contact-label">Email</span>
+          <span class="contact-value">musaddiqeadil@gmail.com</span>
+        </a>
+        <a class="contact-card" href="tel:+917975070159">
+          <span class="contact-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          </span>
+          <span class="contact-label">Phone</span>
+          <span class="contact-value">+91 79750 70159</span>
+        </a>
+        <a class="contact-card" href="https://www.linkedin.com/in/musaddiqe-adil-98395627b/" target="_blank" rel="noopener">
+          <span class="contact-icon">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linkedin/linkedin-original.svg" alt="" width="22" height="22" />
+          </span>
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value">@Musaddiqe</span>
+        </a>
+        <a class="contact-card" href="https://github.com/Musaddiqeadil" target="_blank" rel="noopener">
+          <span class="contact-icon">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="" width="22" height="22" />
+          </span>
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value">@Musaddiqeadil</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Designed &amp; built by Musaddiqe Adil · <span id="year"></span></p>
+  </footer>
+
+
+  <script src="main.js"></script>
+</body>
+</html>
