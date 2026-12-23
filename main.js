@@ -124,7 +124,7 @@ setInterval(() => {
 }, 2200);
 
 /* ================================================
-   Builds: one card per project
+   Builds: stacking cards
    ================================================ */
 const builds = document.getElementById("builds");
 
@@ -134,60 +134,106 @@ PROJECTS.forEach((p, i) => {
   const card = document.createElement("article");
   card.className = "build";
   card.style.setProperty("--brand", p.brand);
+  card.style.setProperty("--i", i);
 
   const links = Object.entries(p.links)
     .map(([label, url]) => `<a class="store-btn" href="${url}" target="_blank" rel="noopener">${PLAY_ICON}<span>${label}</span></a>`)
     .join("");
 
   card.innerHTML = `
-    <div class="build-head">
-      <div class="build-icon" style="background:${p.color}">
-        <img src="${p.icon}" alt="${p.name} icon" style="transform:scale(${p.zoom || 1})" />
-      </div>
-      <div>
-        <h3>${p.name}</h3>
-        <p class="build-tagline">${p.tagline}</p>
-      </div>
+    <div class="build-info">
       <span class="build-num">0${i + 1}</span>
-    </div>
-    <div class="build-body">
+      <h3>${p.name}</h3>
+      <p class="build-tagline">${p.tagline}</p>
       <p class="build-desc">${p.description}</p>
       <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
       ${links}
+    </div>
+    <div class="build-visual">
+      <span class="ring ring-1"></span>
+      <span class="ring ring-2"></span>
+      <span class="ring ring-3"></span>
+      <div class="build-icon" style="background:${p.color}">
+        <img src="${p.icon}" alt="${p.name} icon" style="transform:scale(${p.zoom || 1})" />
+      </div>
     </div>`;
   builds.appendChild(card);
 });
 
 /* ================================================
-   Technologies: grouped cards with real logos
+   Technologies: orbit + legend
    ================================================ */
 const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/";
-const techGroups = document.getElementById("techGroups");
+const orbit = document.getElementById("orbit");
+const legend = document.getElementById("legend");
 
-TECH.forEach((group) => {
-  const card = document.createElement("div");
-  card.className = "tech-group";
-  card.innerHTML = `
-    <div class="tech-group-info">
-    <div class="tech-group-head">
-      <h3>${group.title}</h3>
-      <span class="tech-count">${group.items.length}</span>
+// inner ring = first group, outer ring = last group
+const RINGS = [
+  { f: 0.2, dur: 34 },
+  { f: 0.33, dur: 48 },
+  { f: 0.47, dur: 64 },
+];
+
+TECH.forEach((group, g) => {
+  const { f, dur } = RINGS[g];
+  const ring = document.createElement("div");
+  ring.className = "orbit-ring";
+  ring.dataset.group = g;
+  ring.style.setProperty("--f", f);
+  ring.style.setProperty("--dur", `${dur}s`);
+  // alternate the spin direction per ring
+  ring.style.setProperty("--dir", g % 2 ? "reverse" : "normal");
+  ring.style.setProperty("--rdir", g % 2 ? "normal" : "reverse");
+
+  ring.innerHTML = group.items
+    .map((t, k) => {
+      const angle = (360 / group.items.length) * k + g * 20;
+      return `
+      <div class="orbit-item" style="--a:${angle}deg">
+        <span class="orbit-logo" data-name="${t.name}">
+          <img src="${DEVICON}${t.icon}.svg" alt="${t.name}" loading="lazy" />
+        </span>
+      </div>`;
+    })
+    .join("");
+  orbit.appendChild(ring);
+
+  const row = document.createElement("div");
+  row.className = "legend-group";
+  row.dataset.group = g;
+  row.innerHTML = `
+    <div class="legend-head">
+      <span class="legend-ring">${["Inner", "Middle", "Outer"][g]} ring</span>
+      <h3>${group.title} <sup>${group.items.length}</sup></h3>
     </div>
-    <p class="tech-note">${group.note}</p>
-    </div>
-    <ul class="tech-list">
-      ${group.items
-        .map(
-          (t) => `
-        <li class="tech">
-          <img src="${DEVICON}${t.icon}.svg" alt="" loading="lazy" />
-          <span>${t.name}</span>
-        </li>`
-        )
-        .join("")}
-    </ul>`;
-  techGroups.appendChild(card);
+    <p class="legend-note">${group.note}</p>
+    <p class="legend-items">${group.items.map((t) => `<span>${t.name}</span>`).join(' <i>·</i> ')}</p>`;
+  legend.appendChild(row);
+
+  // hovering a legend group highlights its ring
+  row.addEventListener("mouseenter", () => orbit.setAttribute("data-focus", g));
+  row.addEventListener("mouseleave", () => orbit.removeAttribute("data-focus"));
 });
+
+/* ================================================
+   Journey: timeline fills as you scroll
+   ================================================ */
+const timeline = document.getElementById("timeline");
+const timelineProgress = document.getElementById("timelineProgress");
+const tlItems = [...timeline.querySelectorAll(".tl-item")];
+
+function updateTimeline() {
+  const r = timeline.getBoundingClientRect();
+  const trigger = window.innerHeight * 0.6;
+  const p = Math.min(1, Math.max(0, (trigger - r.top) / r.height));
+  timelineProgress.style.height = p * 100 + "%";
+  tlItems.forEach((item) => {
+    item.classList.toggle("active", item.querySelector(".tl-dot").getBoundingClientRect().top < trigger);
+  });
+}
+window.addEventListener("scroll", updateTimeline, { passive: true });
+window.addEventListener("resize", updateTimeline);
+updateTimeline();
 
 /* ================================================
    Slide to say hi
@@ -237,10 +283,99 @@ function resetSlider() {
   slider.classList.remove("done");
 }
 
+
+/* ================================================
+   Word-by-word text reveal
+   ================================================ */
+// Wraps every word in <span class="w"><span>word</span></span> so it can slide up.
+function splitWords(el) {
+  let i = 0;
+  const walk = (node) => {
+    [...node.childNodes].forEach((child) => {
+      if (child.nodeType === Node.TEXT_NODE) {
+        const frag = document.createDocumentFragment();
+        child.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) return frag.appendChild(document.createTextNode(" "));
+          const w = document.createElement("span");
+          w.className = "w";
+          w.innerHTML = `<span style="--i:${i++}">${part}</span>`;
+          frag.appendChild(w);
+        });
+        child.replaceWith(frag);
+      } else if (child.classList && child.classList.contains("flip")) {
+        // the flipping word has its own slide-in animation, so leave it alone
+      } else if (child.nodeType === Node.ELEMENT_NODE && child.tagName !== "BR") {
+        walk(child);
+      }
+    });
+  };
+  walk(el);
+  el.classList.add("split");
+}
+
+const heroTitle = document.querySelector(".hero h1");
+splitWords(heroTitle);
+requestAnimationFrame(() => setTimeout(() => heroTitle.classList.add("in"), 150));
+
+document.querySelectorAll(".section-head h2").forEach(splitWords);
+
+/* ================================================
+   Hero: floating elements follow the mouse a little
+   ================================================ */
+const floats = [...document.querySelectorAll(".hero .float")];
+const hero = document.getElementById("hero");
+
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  hero.addEventListener("mousemove", (e) => {
+    const x = e.clientX / window.innerWidth - 0.5;
+    const y = e.clientY / window.innerHeight - 0.5;
+    floats.forEach((el) => {
+      const d = Number(el.dataset.depth);
+      el.style.transform = `translate(${x * d}px, ${y * d}px)`;
+    });
+  });
+  hero.addEventListener("mouseleave", () => floats.forEach((el) => (el.style.transform = "")));
+}
+
+/* ================================================
+   Custom cursor (mouse/trackpad only)
+   ================================================ */
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const dot = document.getElementById("cursorDot");
+  const ring = document.getElementById("cursorRing");
+  let mx = -100, my = -100, rx = -100, ry = -100;
+
+  document.body.classList.add("has-cursor");
+
+  window.addEventListener("mousemove", (e) => {
+    mx = e.clientX;
+    my = e.clientY;
+    dot.style.transform = `translate(${mx}px, ${my}px)`;
+  });
+
+  // ring follows with a smooth delay
+  (function follow() {
+    rx += (mx - rx) * 0.18;
+    ry += (my - ry) * 0.18;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(follow);
+  })();
+
+  // grow the ring over anything clickable
+  document.addEventListener("mouseover", (e) => {
+    document.body.classList.toggle("cursor-hover", !!e.target.closest("a, button, .slider-knob, .orbit-logo"));
+  });
+  document.addEventListener("mousedown", () => document.body.classList.add("cursor-down"));
+  document.addEventListener("mouseup", () => document.body.classList.remove("cursor-down"));
+  document.addEventListener("mouseleave", () => document.body.classList.add("cursor-hidden"));
+  document.addEventListener("mouseenter", () => document.body.classList.remove("cursor-hidden"));
+}
+
 /* ================================================
    Reveal sections on scroll
    ================================================ */
-const revealTargets = document.querySelectorAll(".section-head, .build, .tech-group, .changelog li, .slider, .contact-card");
+const revealTargets = document.querySelectorAll(".section-head, .build-info, .build-visual, .orbit-wrap, .tl-item, .contact-box");
 revealTargets.forEach((el) => el.classList.add("reveal"));
 
 const observer = new IntersectionObserver(
