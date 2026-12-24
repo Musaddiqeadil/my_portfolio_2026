@@ -384,7 +384,6 @@ a { color: inherit; text-decoration: none; }
   font-family: var(--mono);
   font-size: 13px;
   color: var(--brand);
-  margin-bottom: 18px;
 }
 .build-info h3 {
   font-size: clamp(1.8rem, 3vw, 2.4rem);
@@ -419,52 +418,45 @@ a { color: inherit; text-decoration: none; }
 }
 .store-btn:hover { background: var(--brand); transform: translateY(-2px); }
 
-/* right side: icon inside soft rings, tinted with the app colour */
+/* right side: three screenshots fanned out */
 .build-visual {
   position: relative;
   display: grid; place-items: center;
-  background:
-    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--brand) 16%, transparent) 0%, transparent 70%),
-    color-mix(in srgb, var(--brand) 7%, var(--surface));
+  background: color-mix(in srgb, var(--brand) 7%, var(--surface));
   overflow: hidden;
 }
-.ring {
-  position: absolute;
-  top: 50%; left: 50%;
-  border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
+.card-shots { position: relative; width: 100%; height: 360px; }
+.cshot {
+  position: absolute; top: 50%; left: 50%;
+  height: 340px; width: auto;
+  border-radius: 24px;
+  box-shadow: 0 22px 44px rgba(27, 27, 31, 0.18);
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1);
 }
-.ring-1 { width: 220px; height: 220px; }
-.ring-2 {
-  width: 330px; height: 330px;
-  border-style: dashed;
-  animation: spinCentered 26s linear infinite;
-}
-.ring-3 { width: 450px; height: 450px; }
-.ring-2::after {
-  content: "";
-  position: absolute; top: -5px; left: 50%;
-  width: 10px; height: 10px;
-  background: var(--brand);
-  border-radius: 50%;
-}
-@keyframes spinCentered {
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-}
+.cshot-center { z-index: 3; transform: translate(-50%, -50%); }
+.cshot-left { z-index: 2; transform: translate(-125%, -50%) rotate(-6deg) scale(0.9); }
+.cshot-right { z-index: 2; transform: translate(25%, -50%) rotate(6deg) scale(0.9); }
+.build:hover .cshot-center { transform: translate(-50%, -50%) scale(1.03); }
+.build:hover .cshot-left { transform: translate(-130%, -50%) rotate(-9deg) scale(0.9); }
+.build:hover .cshot-right { transform: translate(30%, -50%) rotate(9deg) scale(0.9); }
 
+/* logo at the top left of each card */
+.build-top {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 22px;
+}
 .build-icon {
-  position: relative;
-  width: 140px; height: 140px;
-  border-radius: 34px;
+  width: 68px; height: 68px;
+  border-radius: 18px;
   overflow: hidden;
-  box-shadow:
-    0 24px 50px color-mix(in srgb, var(--brand) 30%, transparent),
-    0 0 0 1px rgba(27, 27, 31, 0.06);
-  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  box-shadow: 0 6px 16px rgba(27, 27, 31, 0.1), 0 0 0 1px rgba(27, 27, 31, 0.06);
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.4);
 }
 .build-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .build:hover .build-icon { transform: rotate(-6deg) scale(1.05); }
+
+.build-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.build-links .store-btn { margin-top: 0; }
 
 /* ============ Technologies: orbit ============ */
 .orbit-wrap > * { min-width: 0; }
@@ -837,7 +829,9 @@ a { color: inherit; text-decoration: none; }
   .orbit-line { width: 560px; height: 560px; margin: -300px 0 0 -280px; }
 
   .build { grid-template-columns: 1fr; min-height: 0; }
-  .build-visual { order: -1; height: 230px; }
+  .build-visual { order: -1; }
+  .card-shots { height: 300px; }
+  .cshot { height: 280px; }
   .build-info { padding: 32px; }
 
   .orbit-wrap { grid-template-columns: 1fr; gap: 32px; }
@@ -889,8 +883,9 @@ a { color: inherit; text-decoration: none; }
 
   /* builds */
   .build { top: calc(80px + var(--i) * 16px); border-radius: 28px; margin-bottom: 28px; }
-  .build-visual { height: 190px; }
-  .build-icon { width: 104px; height: 104px; border-radius: 26px; }
+  .card-shots { height: 240px; }
+  .cshot { height: 220px; }
+  .build-icon { width: 56px; height: 56px; border-radius: 15px; }
   .build-info { padding: 24px 22px 26px; }
   .build-desc { font-size: 14.5px; }
 

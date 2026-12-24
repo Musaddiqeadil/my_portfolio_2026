@@ -11,28 +11,37 @@ const PROJECTS = [
   {
     name: "DiaryFi",
     icon: "images/Diaryfi-app-icon.webp",
+    screens: ["images/diary-fi-01.jpeg", "images/diary-fi-02.jpeg", "images/diary-fi-03.jpeg"],
     color: "#ffffff",
     brand: "#2a8fd6",
     tagline: "Production-ready journaling app",
     description:
       "A cross-platform diary and journaling app with secure authentication, cloud data storage and a responsive UI. Backed by scalable REST APIs, and published on both Google Play and the Apple App Store.",
     tags: ["Flutter", "Dart", "Node.js", "Express.js", "MongoDB"],
-    links: { "Get it on Google Play": "https://play.google.com/store/apps/details?id=com.griffonwebstudios.diaryfi_flutter&hl=en_IN" },
+    links: {
+      "Get it on Google Play": "https://play.google.com/store/apps/details?id=com.griffonwebstudios.diaryfi_flutter&hl=en_IN",
+      "Download on App Store": "https://apps.apple.com/us/app/diaryfi-journal/id1533664839",
+    },
   },
   {
     name: "Tripamor",
     icon: "images/tripamor-app-icon.webp",
+    screens: ["images/trip-amor-01.jpg", "images/trip-amor-02.jpeg", "images/trip-amor-03.jpeg"],
     color: "#b85a3a",
     brand: "#c4673f",
     tagline: "Travel & trip planning",
     description:
       "A travel companion for discovering new destinations, saving the places you love and planning trips in one place. Built with a smooth, map-friendly interface, secure sign-in and cloud-synced data, so your trips stay with you on any device.",
     tags: ["Flutter", "Dart", "REST APIs", "Maps"],
-    links: { "Get it on Google Play": "https://play.google.com/store/apps/details?id=com.griffonwebstudios.tripamor_app&hl=en_IN" },
+    links: {
+      "Get it on Google Play": "https://play.google.com/store/apps/details?id=com.griffonwebstudios.tripamor_app&hl=en_IN",
+      "Download on App Store": "https://apps.apple.com/us/app/trip-amor/id6762349226",
+    },
   },
   {
     name: "CGT Home's",
     icon: "images/cgthomes-app-icon.webp",
+    screens: ["images/cgt-homes-01.webp", "images/cgt-homes-02.webp", "images/cgt-homes-03.webp"],
     color: "#142a37",
     brand: "#2bb3e6",
     zoom: 1.3,
@@ -129,6 +138,7 @@ setInterval(() => {
 const builds = document.getElementById("builds");
 
 const PLAY_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 2.5v19a1 1 0 0 0 1.5.86l16-9.5a1 1 0 0 0 0-1.72l-16-9.5A1 1 0 0 0 4 2.5z"/></svg>`;
+const APPLE_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16.37 12.5c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.2-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.2zM14.1 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>`;
 
 PROJECTS.forEach((p, i) => {
   const card = document.createElement("article");
@@ -137,24 +147,31 @@ PROJECTS.forEach((p, i) => {
   card.style.setProperty("--i", i);
 
   const links = Object.entries(p.links)
-    .map(([label, url]) => `<a class="store-btn" href="${url}" target="_blank" rel="noopener">${PLAY_ICON}<span>${label}</span></a>`)
+    .map(([label, url]) => `<a class="store-btn" href="${url}" target="_blank" rel="noopener">${label.includes("App Store") ? APPLE_ICON : PLAY_ICON}<span>${label}</span></a>`)
     .join("");
+
+  // screenshot 01 sits in the middle, 02 and 03 fan out behind it
+  const [s1, s2, s3] = p.screens;
 
   card.innerHTML = `
     <div class="build-info">
-      <span class="build-num">0${i + 1}</span>
+      <div class="build-top">
+        <div class="build-icon" style="background:${p.color}">
+          <img src="${p.icon}" alt="${p.name} icon" style="transform:scale(${p.zoom || 1})" />
+        </div>
+        <span class="build-num">0${i + 1}</span>
+      </div>
       <h3>${p.name}</h3>
       <p class="build-tagline">${p.tagline}</p>
       <p class="build-desc">${p.description}</p>
       <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
-      ${links}
+      <div class="build-links">${links}</div>
     </div>
     <div class="build-visual">
-      <span class="ring ring-1"></span>
-      <span class="ring ring-2"></span>
-      <span class="ring ring-3"></span>
-      <div class="build-icon" style="background:${p.color}">
-        <img src="${p.icon}" alt="${p.name} icon" style="transform:scale(${p.zoom || 1})" />
+      <div class="card-shots">
+        <img class="cshot cshot-left" src="${s2}" alt="${p.name} screenshot 2" />
+        <img class="cshot cshot-right" src="${s3}" alt="${p.name} screenshot 3" />
+        <img class="cshot cshot-center" src="${s1}" alt="${p.name} screenshot 1" />
       </div>
     </div>`;
   builds.appendChild(card);
